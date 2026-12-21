@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Canva Integration with Claude</h1>
+    <div id="canva-auth">
+        {% if is_authenticated %}
+            <button id="logout-button" class="btn btn-danger">Logout from Canva</button>
+        {% else %}
+            <button id="auth-button" class="btn btn-primary">Authorize with Canva</button>
+        {% endif %}
+    </div>
+
+    {% if is_authenticated %}
+        <div id="canva-designs" class="mt-4">
+            <h2>Canva Designs</h2>
+            <button id="create-design-button" class="btn btn-success mb-3">Create New Design</button>
+            <div id="designs-list" class="row"></div>
+        </div>
+    {% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+
+        const token = '{{ request.session.canvaToken }}';
+
+        const authButton = document.getElementById('auth-button');
+
+        if (authButton) {
+            authButton.addEventListener('click', async () => {
+                const codeVerifier = generateCodeVerifier();
+                const codeChallenge = await generateCodeChallenge(codeVerifier);
+
+                localStorage.setItem('codeVerifier', codeVerifier);
+
+                const state = Math.random().toString(36).substring(7);
+                localStorage.setItem('canvaAuthState', state);
+
+                const scope = 'app:read app:write design:content:read design:meta:read design:content:write design:permission:read design:permission:write folder:read folder:write folder:permission:read folder:permission:write asset:read asset:write comment:read comment:write brandtemplate:meta:read brandtemplate:content:read profile:read';
+
+                const encodedScope = encodeURIComponent(scope).replace(/%3A/g, ':');
+
+                window.location.href = `https://www.canva.com/api/oauth/authorize?` +
+                    `code_challenge_method=s256` +
+                    `&response_type=code` +
+                    `&client_id={{ CANVA_CLIENT_ID }}` +
+                    `&redirect_uri={{ CANVA_REDIRECT_URI | urlencode }}` +
+                    `&scope=${encodedScope}` +
+                    `&code_challenge=${encodeURIComponent(codeChallenge)}` +
+                    `&state=${encodeURIComponent(state)}`;
+            });
+        }
+
+        // Canva Designs functionality (only if authenticated)
+        {% if is_authenticated %}
+            const createDesignButton = document.getElementById('create-design-button');
+            const designsList = document.getElementById('designs-list');
+
+            async function fetchDesigns() {
+                try {
+                    const response = await fetch('/canva/designs/get/', {
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                        },
+                    });
+                    const data = await response.json();
+                    displayDesigns(data.items);
+                } catch (error) {
+                    console.error('Error fetching designs:', error);
+                }
+            }
+
+            function displayDesigns(designs) {
+                designsList.innerHTML = designs.map(design => `
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <img src="${design.thumbnail.url}" class="card-img-top" alt="${design.title}">
+                    <div class="card-body">
+                        <h5 class="card-title">${design.title}</h5>
+                        <button class="btn btn-primary export-button" data-id="${design.id}">Export</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+                // Add event listeners for export buttons
+                document.querySelectorAll('.export-button').forEach(button => {
+                    button.addEventListener('click', () => exportDesign(button.dataset.id));
+                });
+            }
+
+            async function createDesign() {
+                try {
+                    const response = await fetch('/canva/designs', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,  // Use session token instead of localStorage
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            title: "New Design",
+                            // Add other necessary parameters
+                        }),
+                    });
+                    const data = await response.json();
+                    await fetchDesigns(); // Refresh the designs list
+                } catch (error) {
+                    console.error('Error creating design:', error);
+                }
+            }
+
+            async function exportDesign(designId) {
+                try {
+                    const response = await fetch(`/canva/designs/${designId}/export`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,  // Use session token instead of localStorage
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            format: {
+                                type: "pdf"
+                            }
+                        }),
+                    });
+                    const data = await response.json();
+                    if (data.urls && data.urls.length > 0) {
+                        window.open(data.urls[0], '_blank');
+                    }
+                } catch (error) {
+                    console.error('Error exporting design:', error);
+                }
+            }
+
+            createDesignButton.addEventListener('click', createDesign);
+            fetchDesigns();
+        {% endif %}
+
+        // PKCE helper functions
+        function generateCodeVerifier() {
+            const array = new Uint32Array(56 / 2);
+            window.crypto.getRandomValues(array);
+            return Array.from(array, dec => ('0' + dec.toString(16)).substr(-2)).join('');
+        }
+
+        async function generateCodeChallenge(verifier) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(verifier);
+            const digest = await window.crypto.subtle.digest('SHA-256', data);
+            return btoa(String.fromCharCode(...new Uint8Array(digest)))
+                .replace(/=/g, '')
+                .replace(/\+/g, '-')
+                .replace(/\//g, '_');
+        }
+
+        const logoutButton = document.getElementById('logout-button');
+        if (logoutButton) {
+            logoutButton.addEventListener('click', () => {
+                fetch('/canva/logout/', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                }).then(() => {
+                    localStorage.removeItem('canvaToken');
+                    localStorage.removeItem('canvaRefreshToken');
+                    localStorage.removeItem('canvaTokenExpiration');
+                    window.location.reload();
+                });
+            });
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="row mx-0">
+        <div class="col-4">
+            {% include "generator/social_media_templates/instagram.html" %}
+        </div>
+        <div class="col">
+            <div>
+                {% include 'generator/snippets/generator.html' %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block domready %}
+    {#    <script>#}
+    const paragraphs = document.querySelectorAll('.description-card p');
+    for (let i = 0; i < paragraphs.length; i++) {
+    const text = paragraphs[i].textContent;
+    const truncatedText = text.slice(0, text.lastIndexOf(' ', 80));
+    paragraphs[i].textContent = truncatedText + '...';
+    paragraphs[i].placeholder = text;
+    }
+
+    const thumbnails = document.getElementById('thumbnails').querySelectorAll('img');
+    const instagramImg = document.getElementById('instagram-img');
+
+    thumbnails.forEach(function (thumbnail) {
+    thumbnail.addEventListener('click', function () {
+    thumbnails.forEach(function (otherThumbnail) {
+    otherThumbnail.classList.remove('active');
+    });
+
+    thumbnail.classList.add('active');
+    instagramImg.src = thumbnail.src.split("&dpr=1")[0] + "&h=650&w=940";
+    });
+    });
+
+    const templates = document.getElementById('templates').querySelectorAll('.template');
+    const instagramTemplate = document.getElementById('instagram-template');
+
+    templates.forEach(function (template) {
+    template.addEventListener('click', function () {
+    templates.forEach(function (otherTemplate) {
+    otherTemplate.classList.remove('active');
+    });
+
+    template.classList.add('active');
+    instagramTemplate.innerHTML = template.innerHTML;
+    instagramTemplate.querySelector('svg').setAttribute('width', '400')
+    instagramTemplate.querySelector('svg').setAttribute('height', '400')
+    });
+    });
+
+    const copys = document.getElementById('copys').querySelectorAll('p');
+    const instagramCopy = document.getElementById('instagram-copy');
+
+    document.getElementById('copys').addEventListener('click', function (event) {
+    copys.forEach(function (otherCopy) {
+    otherCopy.parentElement.classList.remove('active');
+    });
+    if (event.target.tagName === 'P') {
+    instagramCopy.innerText = event.target.placeholder;
+    event.target.parentElement.classList.add('active');
+    } else if (event.target.tagName === 'DIV') {
+    instagramCopy.innerText = event.target.firstElementChild.placeholder;
+    event.target.classList.add('active');
+    }
+    });
+{% endblock %}

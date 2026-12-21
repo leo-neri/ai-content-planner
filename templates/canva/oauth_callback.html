@@ -1,0 +1,40 @@
+<!-- File: ./infrastructure/web_django/generator/templates/canva/oauth_callback.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing OAuth Callback</title>
+</head>
+<body>
+    <p>Processing, please wait...</p>
+    <script>
+        // Recuperar o code_verifier do localStorage
+        const codeVerifier = localStorage.getItem('codeVerifier');
+        
+        // Fazer uma requisição POST para a mesma URL
+        fetch(window.location.href, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                code: '{{ code }}',
+                codeVerifier: codeVerifier
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Armazenar os tokens no localStorage
+            localStorage.setItem('canvaToken', data.access_token);
+            localStorage.setItem('canvaRefreshToken', data.refresh_token);
+            localStorage.setItem('canvaTokenExpiration', Date.now() + (data.expires_in * 1000));
+            
+            // Redirecionar para a página de designs
+            window.location.href = '/canva/';
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            // Lidar com o erro, talvez redirecionar para uma página de erro
+        });
+    </script>
+</body>
+</html>

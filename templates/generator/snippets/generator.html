@@ -1,0 +1,60 @@
+<!-- services/templates/generator/snippets/generator.html -->
+
+<div>
+    <!-- Seção de Imagens -->
+    <div class="menu-section">
+        <h4>Imagens</h4>
+        <div id="thumbnails" class="row gy-2">
+            {% for image in images %}
+                <div class="col-auto">
+                    <img src="{{ image.original_url }}" alt="Sugestão de Imagem"
+                         class="img-thumbnail img-option{% if forloop.first %} active{% endif %}"
+                         loading="lazy">
+                </div>
+            {% endfor %}
+        </div>
+        <button id="more-ideas-image" class="btn btn-secondary mt-2">Mais Imagens</button>
+    </div>
+
+    <!-- Seção de Designs do Canva -->
+    <div class="mt-4">
+        <h3>Templates do Canva</h3>
+        {% if is_canva_authenticated %}
+            {% if canva_designs %}
+                <div class="row" id="canva-designs-list">
+                    {% for design in canva_designs.items %}
+                        <div class="col-md-2 mb-3">
+                            <div class="card">
+                                {% if design.thumbnail %}
+                                    <img src="{{ design.thumbnail.url }}" class="card-img-top template-img" alt="{{ design.name }}">
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Nenhum design encontrado no Canva.</p>
+            {% endif %}
+        {% else %}
+            <div class="alert alert-info">
+                <p>Conecte-se ao Canva para ver seus templates.</p>
+                <a href="{% url 'designs' %}" class="btn btn-primary">Conectar ao Canva</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Seção de Copys -->
+    <div class="menu-section mt-4">
+        <h4>Copys</h4>
+        <div id="copys" class="row row-cols-2 gy-2 gx-1 copys-row">
+            {% for copy in copies %}
+                <div class="col">
+                    <div class="description-card{% if forloop.first %} active{% endif %}">
+                        <p title="{{ copy }}">{{ copy|truncatechars:80 }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <button id="more-ideas-copy" class="btn btn-secondary mt-2">Mais Copys</button>
+    </div>
+</div>

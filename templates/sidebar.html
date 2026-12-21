@@ -1,0 +1,120 @@
+<!-- Sidebar -->
+<style>
+    .sidebar {
+        height: 100vh;
+        width: 200px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background-color: #212529;
+        padding-top: 20px;
+        z-index: 1000;
+    }
+
+    .sidebar .navbar-brand {
+        padding: 15px 20px;
+        display: block;
+        color: white;
+        text-decoration: none;
+    }
+
+    .sidebar .nav-link {
+        color: rgba(255, 255, 255, .75);
+        padding: 10px 20px;
+    }
+
+    .sidebar .nav-link:hover {
+        color: white;
+        background-color: rgba(255, 255, 255, .1);
+    }
+
+    .sidebar .navbar-nav {
+        width: 100%;
+    }
+
+    .content-wrapper {
+        margin-left: 250px;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 992px) {
+        .sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .sidebar.show {
+            transform: translateX(0);
+        }
+
+        .content-wrapper {
+            margin-left: 0;
+        }
+
+        .mobile-nav-toggle {
+            display: block;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1001;
+        }
+    }
+</style>
+
+<button class="navbar-toggler mobile-nav-toggle d-lg-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#sidebarMain"
+        aria-controls="sidebarMain" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<nav class="sidebar navbar-dark bg-dark collapse d-lg-block" id="sidebarMain">
+    <!-- Brand -->
+    <a class="navbar-brand" href="/">AutoMarketing</a>
+
+    <!-- Navbar items -->
+    <ul class="navbar-nav">
+        <!-- Home -->
+        <li class="nav-item">
+            <a class="nav-link" href="/">
+                <i class="fas fa-home me-2"></i>Home
+            </a>
+        </li>
+
+        <!-- Generator -->
+        <li class="nav-item">
+            <a class="nav-link" href="/generator/app/">
+                <i class="fas fa-magic me-2"></i>Gerador
+            </a>
+        </li>
+
+        <!-- Calendário -->
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'calendar' %}active{% endif %}"
+               href="{% url 'calendar' %}">
+                <i class="bi bi-calendar3"></i> Calendário
+            </a>
+        </li>
+
+        <!-- Conta -->
+        <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'account' %}active{% endif %}"
+               href="{% url 'account' %}">
+                <i class="bi bi-person-circle"></i> Conta
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<script>
+    // Mobile sidebar toggle
+    document.addEventListener('DOMContentLoaded', function () {
+        const toggleButton = document.querySelector('.mobile-nav-toggle');
+        const sidebar = document.querySelector('.sidebar');
+
+        if (toggleButton && sidebar) {
+            toggleButton.addEventListener('click', function () {
+                sidebar.classList.toggle('show');
+            });
+        }
+    });
+</script>

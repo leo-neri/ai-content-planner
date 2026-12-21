@@ -1,0 +1,183 @@
+<!-- services/templates/services/create_post.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="row mx-0">
+        <div class="col-4">
+            {% include "generator/social_media_templates/instagram.html" with post=post_idea %}
+        </div>
+        <div class="col">
+            <div>
+                {% include 'generator/snippets/generator.html' %}
+
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+{#                    {{ form.as_p }}#}
+                    <button type="submit" class="btn btn-primary">Criar Post</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block domready %}
+{#    <script>#}
+        // Truncar textos das copys e usar title para tooltip
+        const paragraphs = document.querySelectorAll('.description-card p');
+
+        // Seleção de templates do Canva
+        const canvaDesigns = document.querySelectorAll('#canva-designs-list .card');
+        const instagramTemplate = document.getElementById('instagram-template');
+
+        canvaDesigns.forEach(design => {
+            design.addEventListener('click', () => {
+                // Remove a classe active de todos os designs
+                canvaDesigns.forEach(d => d.classList.remove('active'));
+                // Adiciona a classe active ao design selecionado
+                design.classList.add('active');
+                
+                // Atualiza o template com a thumbnail do design selecionado
+                const thumbnail = design.querySelector('img');
+                if (thumbnail) {
+                    const templateImg = instagramTemplate.querySelector('img');
+                    if (templateImg) {
+                        templateImg.src = thumbnail.src;
+                        templateImg.alt = thumbnail.alt;
+                    } else {
+                        // Se não existir uma imagem no template, cria uma nova
+                        const newImg = document.createElement('img');
+                        newImg.src = thumbnail.src;
+                        newImg.alt = thumbnail.alt;
+                        newImg.className = 'img-fluid';
+                        newImg.style.width = '100%';
+                        newImg.style.height = 'auto';
+                        instagramTemplate.innerHTML = '';
+                        instagramTemplate.appendChild(newImg);
+                    }
+                }
+            });
+        });
+
+        // Seleção de imagens
+        const thumbnails = document.querySelectorAll('#thumbnails img');
+        const instagramImg = document.getElementById('instagram-img');
+
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                thumbnails.forEach(t => t.classList.remove('active'));
+                thumbnail.classList.add('active');
+                instagramImg.src = thumbnail.src.split("&dpr=1")[0] + "&h=650&w=940";
+            });
+        });
+
+        // Seleção de templates
+        const templates = document.querySelectorAll('#templates .template');
+
+        templates.forEach(template => {
+            template.addEventListener('click', () => {
+                templates.forEach(t => t.classList.remove('active'));
+                template.classList.add('active');
+                instagramTemplate.innerHTML = template.innerHTML;
+                instagramTemplate.querySelector('svg').setAttribute('width', '400');
+                instagramTemplate.querySelector('svg').setAttribute('height', '400');
+            });
+        });
+
+        // Função para buscar mais copys
+        $('#more-ideas-copy').click(function (e) {
+            e.preventDefault();
+            $('#loader').show(); // Exibir loader
+            $.ajax({
+                url: "{% url 'more_ideas' post_idea.id %}",
+                data: {type: 'copy'},
+                method: "GET",
+                dataType: "json",
+                success: function (data) {
+                    if (data.copies.length > 0) {
+                        data.copies.forEach(function (copy) {
+                            $('#copys').append(
+                                '<div class="col">' +
+                                '<div class="description-card">' +
+                                '<p title="' + copy + '">' + copy.slice(0, 80) + '...</p>' +
+                                '</div>' +
+                                '</div>'
+                            );
+                        });
+                    } else {
+                        alert('Nenhuma nova copy disponível.');
+                    }
+                },
+                error: function () {
+                    alert('Erro ao buscar mais copys.');
+                },
+                complete: function () {
+                    $('#loader').hide(); // Ocultar loader
+                }
+            });
+        });
+
+        // Função para buscar mais imagens
+        $('#more-ideas-image').click(function (e) {
+            e.preventDefault();
+            $('#loader').show(); // Exibir loader
+            $.ajax({
+                url: "{% url 'more_ideas' post_idea.id %}",
+                data: {type: 'image'},
+                method: "GET",
+                dataType: "json",
+                success: function (data) {
+                    if (data.images.length > 0) {
+                        data.images.forEach(function (image) {
+                            $('#thumbnails').append(
+                                '<div class="col-auto">' +
+                                '<img src="' + image.original_url + '" alt="Sugestão de Imagem" class="img-thumbnail img-option" loading="lazy">' +
+                                '</div>'
+                            );
+                            // Adicionar evento de clique para a nova imagem
+                            $('#thumbnails img:last').click(function () {
+                                $('#thumbnails img').removeClass('active');
+                                $(this).addClass('active');
+                                instagramImg.src = $(this).attr('src').split("&dpr=1")[0] + "&h=650&w=940";
+                            });
+                        });
+                    } else {
+                        alert('Nenhuma nova imagem disponível.');
+                    }
+                },
+                error: function () {
+                    alert('Erro ao buscar mais imagens.');
+                },
+                complete: function () {
+                    $('#loader').hide(); // Ocultar loader
+                }
+            });
+        });
+
+        // Seleciona todos os elementos com a classe description-card
+        const cards = document.querySelectorAll('.description-card');
+
+        // Seleciona o elemento onde o texto será copiado
+        const instagramCopy = document.querySelector('#instagram-copy');
+
+        // Adiciona o evento de clique para cada card
+        cards.forEach(card => {
+            card.addEventListener('click', function () {
+                // Remove a classe active do elemento que a possui atualmente
+                const currentActive = document.querySelector('.description-card.active');
+                if (currentActive) {
+                    currentActive.classList.remove('active');
+                }
+
+                // Adiciona a classe active ao card clicado
+                this.classList.add('active');
+
+                // Pega o texto do parágrafo abaixo do card clicado
+                const description = this.querySelector('p').title;
+
+                // Atualiza o texto do elemento instagram-copy
+                instagramCopy.textContent = description;
+            });
+        });
+{#    </script>#}
+{% endblock %}

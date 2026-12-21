@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Generator - AutoMarketing{% endblock %}
+
+{% block content %}
+<div id="generator-app"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="text/javascript">
+    // Bootstrap the micro frontend
+    window.addEventListener('load', async () => {
+        const { mount } = await import('generator/GeneratorApp');
+        mount(document.getElementById('generator-app'));
+    });
+</script>
+{% endblock %}

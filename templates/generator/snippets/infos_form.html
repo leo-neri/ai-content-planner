@@ -1,0 +1,128 @@
+<form method="post" class="container" id="multiStepForm">
+    {% csrf_token %}
+
+    <!-- Indicador de Progresso -->
+    <div class="progress-container">
+        <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: 33%;" aria-valuenow="33" aria-valuemin="0"
+                 aria-valuemax="100"></div>
+        </div>
+        <div class="d-flex justify-content-between mt-2">
+            <small>Informações da Empresa</small>
+            <small>Estratégia de Conteúdo</small>
+            <small>Geração de Post</small>
+        </div>
+    </div>
+
+    <!-- Informações da Empresa -->
+    <fieldset class="p-4 mb-4 rounded bg-light step active">
+        <legend class="w-auto">Informações da Empresa</legend>
+
+        <!-- Cores Primária e Secundária -->
+        <div class="row mb-3">
+            <div class="col">
+                <label for="{{ form.company_name.id_for_label }}"
+                       class="form-label">{{ form.company_name.label }}</label>
+                {{ form.company_name }}
+            </div>
+            <div class="col-md-3">
+                <label for="{{ form.primary_color.id_for_label }}"
+                       class="form-label">{{ form.primary_color.label }}</label>
+                {{ form.primary_color }}
+            </div>
+            <div class="col-md-3">
+                <label for="{{ form.secondary_color.id_for_label }}"
+                       class="form-label">{{ form.secondary_color.label }}</label>
+                {{ form.secondary_color }}
+            </div>
+        </div>
+
+        <!-- Descrição da Empresa -->
+        <div class="mb-3">
+            <label for="{{ form.company_description.id_for_label }}"
+                   class="form-label">{{ form.company_description.label }}</label>
+            {{ form.company_description }}
+        </div>
+
+        <!-- Mensagem da Marca -->
+        <div class="mb-3">
+            <label for="{{ form.brand_message.id_for_label }}" class="form-label">{{ form.brand_message.label }}</label>
+            {{ form.brand_message }}
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-primary" id="nextBtn1">Próximo</button>
+        </div>
+    </fieldset>
+
+    <!-- Estratégia de Conteúdo -->
+    <fieldset class="p-4 mb-4 rounded bg-light step">
+        <legend class="w-auto">Estratégia de Conteúdo</legend>
+
+        <!-- Frequência de Postagem -->
+        <div class="mb-3">
+            <label for="{{ form.posting_frequency.id_for_label }}"
+                   class="form-label">{{ form.posting_frequency.label }}</label>
+            {{ form.posting_frequency }}
+        </div>
+
+        <!-- Metas de Conteúdo -->
+        <div class="mb-3">
+            <label class="form-label">{{ form.content_goals.label }}</label>
+            <div class="d-flex flex-wrap">
+                {% for checkbox in form.content_goals %}
+                    <div class="form-check me-3">
+                        {{ checkbox.tag }}
+                        <label class="form-check-label" for="{{ checkbox.id_for_label }}">
+                            {{ checkbox.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Principais Desafios -->
+        <div class="mb-3">
+            <label for="{{ form.main_challenges.id_for_label }}"
+                   class="form-label">{{ form.main_challenges.label }}</label>
+            {{ form.main_challenges }}
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-secondary" id="prevBtn2">Anterior</button>
+            <button type="button" class="btn btn-primary" id="nextBtn2">Próximo</button>
+        </div>
+    </fieldset>
+
+    <!-- Geração de Post -->
+    <fieldset class="p-4 mb-4 rounded bg-light step">
+        <legend class="w-auto">Geração de Post</legend>
+
+        <!-- Plataforma de Mídia Social -->
+        <div class="mb-3">
+            <label for="{{ form.social_media.id_for_label }}" class="form-label">{{ form.social_media.label }}</label>
+            {{ form.social_media }}
+        </div>
+
+        <!-- Tipo de Post e Descrição Personalizada -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="{{ form.post_type.id_for_label }}" class="form-label">{{ form.post_type.label }}</label>
+                {{ form.post_type }}
+            </div>
+            <div class="col-md-6">
+                <label for="{{ form.custom_description.id_for_label }}"
+                       class="form-label">{{ form.custom_description.label }}</label>
+                {{ form.custom_description }}
+                {% if form.custom_description.help_text %}
+                    <div class="form-text">{{ form.custom_description.help_text }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-secondary" id="prevBtn3">Anterior</button>
+            <button type="submit" class="btn btn-primary">Gerar Post</button>
+        </div>
+    </fieldset>
+</form>

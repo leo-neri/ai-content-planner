@@ -1,0 +1,10 @@
+Django>=5.0
+djangorestframework
+python-dotenv
+openai
+aiohttp
+requests
+Pillow
+holidays
+pytest
+pytest-django

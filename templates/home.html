@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - AutoMarketing{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-light rounded-3 p-4 mb-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold">Bem-vindo, {{ request.user.first_name|default:request.user.username }}!</h1>
+                <p class="lead">Gerencie seu conteúdo e automatize suas postagens em um só lugar.</p>
+                <a href="/services/create-post" class="btn btn-primary btn-lg">Criar Novo Post</a>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Sua Empresa</h5>
+                        {% if company %}
+                            <p class="mb-2">{{ company.name }}</p>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Estratégias Ativas:</span>
+                                <span class="badge bg-primary rounded-pill">{{ strategies_count }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Redes Conectadas:</span>
+                                <span class="badge bg-success rounded-pill">{{ connected_platforms }}</span>
+                            </div>
+                        {% else %}
+                            <p class="text-muted">Nenhuma empresa configurada</p>
+                            <a href="/companies/create/" class="btn btn-outline-primary btn-sm">Configurar Empresa</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-plus-circle fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Gerar Post</h5>
+                <p class="card-text">Crie conteúdo personalizado para suas redes sociais.</p>
+                <a href="/services/create-post" class="btn btn-outline-primary">Criar Post</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-palette fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Canva</h5>
+                <p class="card-text">Crie designs profissionais para suas publicações.</p>
+                <a href="/canva/" class="btn btn-outline-success">Acessar Canva</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-calendar-alt fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Agendamentos</h5>
+                <p class="card-text">Gerencie suas publicações agendadas.</p>
+                <a href="/social/schedule/" class="btn btn-outline-info">Ver Agenda</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-building fa-3x text-secondary mb-3"></i>
+                <h5 class="card-title">Empresas</h5>
+                <p class="card-text">Gerencie suas empresas e configurações.</p>
+                <a href="/companies/" class="btn btn-outline-secondary">Gerenciar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Content Strategy & Integrations -->
+<div class="row g-4">
+    <!-- Content Strategy -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="card-title mb-0">Estratégia de Conteúdo</h5>
+            </div>
+            <div class="card-body">
+                {% if content_strategy %}
+                    <div class="mb-3">
+                        <h6 class="text-muted">Objetivos de Conteúdo</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for goal in content_strategy.content_goals.all %}
+                                <span class="badge bg-primary">{{ goal.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="text-muted">Frequência de Postagem</h6>
+                        <p>{{ content_strategy.get_posting_frequency_display }}</p>
+                    </div>
+                    {% if content_strategy.content_pillars.exists %}
+                        <div class="mb-3">
+                            <h6 class="text-muted">Pilares de Conteúdo</h6>
+                            <ul class="list-unstyled">
+                                {% for pillar in content_strategy.content_pillars.all %}
+                                    <li><i class="fas fa-check-circle text-success me-2"></i>{{ pillar.name }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <p class="text-muted text-center my-4">Nenhuma estratégia de conteúdo definida</p>
+                    <div class="text-center">
+                        <a href="/content/strategy/create/" class="btn btn-outline-primary">Criar Estratégia</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Integrations -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="card-title mb-0">Redes Sociais Conectadas</h5>
+            </div>
+            <div class="card-body">
+                {% if social_accounts %}
+                    <div class="list-group list-group-flush">
+                        {% for account in social_accounts %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    {% if account.platform.name == 'INSTAGRAM' %}
+                                        <i class="fab fa-instagram me-2"></i>
+                                    {% elif account.platform.name == 'FACEBOOK' %}
+                                        <i class="fab fa-facebook me-2"></i>
+                                    {% elif account.platform.name == 'TWITTER' %}
+                                        <i class="fab fa-twitter me-2"></i>
+                                    {% elif account.platform.name == 'LINKEDIN' %}
+                                        <i class="fab fa-linkedin me-2"></i>
+                                    {% else %}
+                                        <i class="fas fa-share-alt me-2"></i>
+                                    {% endif %}
+                                    {{ account.platform.get_name_display }}
+                                </span>
+                                <span class="badge bg-success">Conectado</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center my-4">Nenhuma rede social conectada</p>
+                    <div class="text-center">
+                        <a href="/social/connect/" class="btn btn-outline-primary">Conectar Redes</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

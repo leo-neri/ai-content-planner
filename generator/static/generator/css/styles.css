@@ -1,0 +1,289 @@
+body {
+    background-color: #f5f5f5;
+}
+
+.img-option {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    padding: 0;
+    border: 3px solid white;
+}
+
+.template {
+    overflow: hidden;
+}
+
+.img-option.active, .description-card.active, .template.active {
+    border: 3px solid #28ff28;
+}
+
+.menu-section {
+    margin-bottom: 1rem;
+}
+
+.description-card {
+    padding: 8px;
+    background-color: white;
+}
+
+.description-card > p {
+    margin: 0;
+    font-size: 14px;
+    user-select: none;
+}
+
+.img-thumbnail, .copys-row {
+    cursor: pointer;
+}
+
+.instagram-post {
+    max-width: 400px;
+    margin: auto;
+    background-color: #fff;
+}
+
+.instagram-post, .description-card, .list-group, fieldset {
+    border-radius: 3px;
+    border: 1px solid #ccc;
+}
+
+.instagram-header {
+    padding: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.instagram-profile {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.instagram-username {
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    color: black;
+    user-select: none;
+}
+
+#instagram-visual {
+    max-width: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+#instagram-template {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#instagram-visual > img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.instagram-footer {
+    padding: 16px;
+}
+
+.instagram-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.instagram-caption {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.placeholder-wave, .placeholder-glow {
+    background-color: #cbcbcb;
+}
+
+.copys-row {
+    max-height: 200px;
+    overflow-y: scroll;
+    margin-top: 0.5rem;
+}
+
+.collapse {
+    background-color: var(--bs-list-group-bg)
+}
+
+#generator-form label {
+    font-weight: 500;
+}
+
+#generator-form .btn-outline-dark {
+    border-color: #ccc;
+}
+
+#collapseInfosLink {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.list-group, .instagram-post, fieldset {
+    box-shadow: 0px 0px 20px 16px var(--bs-secondary-bg);
+}
+
+body {
+    background-color: #f5f5f5;
+}
+
+.img-option {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    padding: 0;
+    border: 3px solid white;
+}
+
+.template {
+    overflow: hidden;
+}
+
+.img-option.active, .description-card.active, .template.active {
+    border: 3px solid #28ff28;
+}
+
+.menu-section {
+    margin-bottom: 1rem;
+}
+
+.description-card {
+    padding: 8px;
+    background-color: white;
+}
+
+.description-card > p {
+    margin: 0;
+    font-size: 14px;
+    user-select: none;
+}
+
+.img-thumbnail, .copys-row {
+    cursor: pointer;
+}
+
+.instagram-post {
+    max-width: 400px;
+    margin: auto;
+    background-color: #fff;
+}
+
+.instagram-post, .description-card, .list-group, fieldset {
+    border-radius: 3px;
+    border: 1px solid #ccc;
+}
+
+.instagram-header {
+    padding: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.instagram-profile {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.instagram-username {
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    color: black;
+    user-select: none;
+}
+
+#instagram-visual {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+#instagram-template {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.instagram-footer {
+    padding: 16px;
+}
+
+.instagram-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.instagram-caption {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.placeholder-wave, .placeholder-glow {
+    background-color: #cbcbcb;
+}
+
+.copys-row {
+    max-height: 200px;
+    overflow-y: scroll;
+    margin-top: 0.5rem;
+}
+
+.collapse {
+    background-color: var(--bs-list-group-bg)
+}
+
+#generator-form label {
+    font-weight: 500;
+}
+
+#generator-form .btn-outline-dark {
+    border-color: #ccc;
+}
+
+#collapseInfosLink {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.list-group, .instagram-post, fieldset {
+    box-shadow: 0px 0px 20px 16px var(--bs-secondary-bg);
+}
+
+/* Estilos para o formulário multi-step */
+.step {
+    display: none;
+}
+
+.step.active {
+    display: block;
+}
+
+.progress-container {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 0%;
+    transition: width 0.3s;
+}
+
+#main-content {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+}
